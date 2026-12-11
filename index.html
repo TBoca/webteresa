@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Teresa Boca</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fira+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Menú Lateral -->
+    <nav class="sidebar">
+        <div class="profile-header">
+            <h1>Teresa Boca</h1>
+            <p>Artista Visual</p>
+        </div>
+        <ul class="menu">
+            <li><a href="#inicio" class="active">Inicio</a></li>
+            <li><a href="#dibujos">Dibujos y Pinturas</a></li>
+            <li><a href="#videos">Videos</a></li>
+            <li><a href="#fotografia">Fotografías</a></li>
+            <li><a href="#talleres">Talleres</a></li>
+            <li><a href="viajes.html">Viajes</a></li>
+            <li><a href="#cv">CV / Biografía</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <div class="social-links">
+            <!-- Aquí podrías poner iconos de redes sociales en el futuro -->
+            <p>&copy; 2025</p>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="content">
+        
+        <section id="inicio" class="hero">
+            <div class="hero-text">
+                <h2>Bienvenid@ a mi espacio creativo</h2>
+                <p>Explora mis actividades artísticas, obras y talleres.</p>
+            </div>
+        </section>
+
+        <section id="dibujos" class="section">
+            <h2>Dibujos y Pinturas</h2>
+            <div class="gallery-grid photo-gallery">
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="pinturas.html" class="image-frame photo-frame">
+                            <img src="capas.jpg" alt="Capas">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">Capas</p>
+                    <a href="pinturas.html" class="btn">Ver más</a>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <span class="image-frame photo-frame">
+                            <img src="estrellas.jpg" alt="Estrellas">
+                        </span>
+                    </div>
+                    <p class="gallery-caption">Estrellas</p>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <span class="image-frame photo-frame">
+                            <img src="jardin.jpg" alt="Jardín">
+                        </span>
+                    </div>
+                    <p class="gallery-caption">Jardín</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="videos" class="section">
+            <h2>Videos</h2>
+            <p>Una selección de mis trabajos audiovisuales.</p>
+            <p class="video-help" id="video-help" hidden>
+                Abriste el archivo directamente desde tu carpeta (<code>file://</code>). YouTube bloquea los videos embebidos en este modo; usá la página publicada, un servidor local o los enlaces "Ver en YouTube" debajo de cada video.
+            </p>
+            <div class="video-grid">
+                <div class="video-item">
+                    <div class="video-frame">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/Gw_dpTGBpFw?rel=0" title="Lo que el cuerpo oculta (2025)" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p>Lo que el cuerpo oculta (2025)</p>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=Gw_dpTGBpFw" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+                </div>
+                <div class="video-item">
+                    <div class="video-frame">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/AO99citd2gs?rel=0" title="Paisajes a destiempo (2024)" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p>Paisajes a destiempo (2024)</p>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=AO99citd2gs" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+                </div>
+                <div class="video-item">
+                    <div class="video-frame">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/k5SHPFNXaIU?rel=0" title="Diálogos (2023)" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p>Diálogos (2023)</p>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=k5SHPFNXaIU" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+                </div>
+                <div class="video-item">
+                    <div class="video-frame">
+                        <iframe width="560" height="315" src="https://www.youtube.com/embed/OxsGY2cgdY4?rel=0" title="Vida en el Cairo (2017)" referrerpolicy="strict-origin-when-cross-origin" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                    <p>Vida en el Cairo (2017)</p>
+                    <a class="video-link" href="https://www.youtube.com/watch?v=OxsGY2cgdY4" target="_blank" rel="noopener noreferrer">Ver en YouTube</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="fotografia" class="section">
+            <h2>Fotografías</h2>
+            <p class="section-subtitle">Toca la imagen para ver el álbum</p>
+            <div class="gallery-grid photo-gallery">
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="https://photos.google.com/share/AF1QipONMvfK5_b3--mmgUkPKMX7dz4gQtG212h02VXictfQvyeHUU75GQRWGy_p0rMPlA?key=Ql9JT2hlR0N3LTJ0QnBObkhkY2gwMk1jbGVzbUx3" target="_blank" rel="noopener noreferrer" class="image-frame photo-frame">
+                            <img src="fototigre.jpg" alt="Álbum de Fotos Tigre">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">Tigre</p>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="https://photos.app.goo.gl/846HfZrXQRpavZFVA" target="_blank" rel="noopener noreferrer" class="image-frame photo-frame">
+                            <img src="fototapiales.jpg" alt="Álbum de Fotos Tapiales">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">Tapiales</p>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="https://photos.app.goo.gl/JRrtyNjYTvs4pbEW6" target="_blank" rel="noopener noreferrer" class="image-frame photo-frame">
+                            <img src="Epuyen.jpg" alt="Álbum de Fotos Epuyén">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">Epuyén</p>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="https://photos.app.goo.gl/YjdDmfUFn3sEa4dJ7" target="_blank" rel="noopener noreferrer" class="image-frame photo-frame">
+                            <img src="china.jpg" alt="Álbum de Fotos China">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">China</p>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="https://goo.gl/photos/M2fogBvaviy1L7qe9" target="_blank" rel="noopener noreferrer" class="image-frame photo-frame">
+                            <img src="cairo.jpg" alt="Álbum de Fotos Cairo">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">Cairo</p>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-image">
+                        <a href="https://photos.app.goo.gl/t9qfx2DXaEDo14ox9" target="_blank" rel="noopener noreferrer" class="image-frame photo-frame">
+                            <img src="cuba.jpg" alt="Álbum de Fotos Cuba">
+                        </a>
+                    </div>
+                    <p class="gallery-caption">Cuba</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="viajes" class="section">
+            <h2>Viajes</h2>
+            <p>Un recorrido por los lugares que visité, con mapa y fotos de cada destino.</p>
+            <a href="viajes.html" class="btn">Ver viajes</a>
+        </section>
+
+        <section id="talleres" class="section">
+            <h2>Talleres</h2>
+            <div class="workshops-list">
+                <article class="workshop-card">
+                    <h3>Nombre del Taller</h3>
+                    <p class="date">Próxima fecha: Por definir</p>
+                    <p>Descripción de lo que se enseña en este taller y a quién está dirigido.</p>
+                </article>
+                <article class="workshop-card">
+                    <h3>Otro Taller</h3>
+                    <p class="date">Próxima fecha: Por definir</p>
+                    <p>Descripción breve del taller.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="contacto" class="section">
+            <h2>Contacto</h2>
+            <p>¿Te interesa mi trabajo o quieres participar en un taller?</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>📧 Correo Electrónico</h3>
+                    <p><a href="mailto:tereboca@gmail.com">tereboca@gmail.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>📸 Instagram</h3>
+                    <p><a href="https://www.instagram.com/miradas_teresa" target="_blank">@miradas_teresa</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="cv" class="section">
+            <h2>Currículum / Biografía</h2>
+            <div class="cv-container">
+                <p>Nací en Tapiales, Buenos Aires, Argentina, en 1959. Me gradué como Ingeniera Agrónoma y me desempeño como docente, investigadora y consultora en Biometría.</p>
+                <br>
+                <p>En 2004 comencé a explorar mi interés por la fotografía, dedicando parte de mi tiempo a formarme en este campo. Realicé cursos en el Centro Cultural Recoleta, en Motivarte, en la Escuela de Fotoperiodismo de A.R.G.R.A. también participé de los talleres de Tony Valdez y Simón Chávez.</p>
+                <br>
+                <p>Seguí expandiendo mi visión artística a través de los talleres de artes visuales y pintura coordinados por Margarita Faure.</p>
+                <br>
+                <p>Actualmente, curso la Licenciatura en Artes Visuales con orientación a digitalización de imágenes en la UNA</p>
+                <br>
+                <a href="antecedentes.html" class="btn" target="_blank">Actividades artísticas</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pinturas - Teresa Boca</title>
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fira+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Fira Sans', Helvetica, Arial, sans-serif;
+            background: #ffffff;
+            color: #111111;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .header {
+            background: #ffffff;
+            color: #111111;
+            padding: 3rem 1.5rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid #ebebeb;
+        }
+
+        .header h1 {
+            font-family: 'EB Garamond', Georgia, serif;
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 0.025em;
+            margin: 0 0 0.5rem;
+        }
+
+        .header p {
+            margin: 0;
+            font-size: 0.95rem;
+            font-weight: 300;
+            color: #767676;
+            letter-spacing: 0.025em;
+        }
+
+        .page-content {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem 4.5rem;
+            text-align: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2.5rem;
+            background: transparent;
+            color: #111111;
+            padding: 0.6rem 1.4rem;
+            border: 1px solid #111111;
+            text-decoration: none;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #111111;
+            color: #ffffff;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 230px));
+            justify-content: center;
+            gap: 2.5rem 2rem;
+        }
+
+        .gallery-item {
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .gallery-image {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-frame {
+            display: inline-block;
+            background-color: #000000;
+            line-height: 0;
+            overflow: hidden;
+        }
+
+        .image-frame img {
+            display: block;
+            max-width: 100%;
+            max-height: 200px;
+            width: auto;
+            height: auto;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover .image-frame img {
+            opacity: 0.65;
+        }
+
+        .gallery-caption {
+            margin: 0.85rem 0 0;
+            font-size: 0.95rem;
+            font-weight: 300;
+            letter-spacing: 0.025em;
+            color: #111111;
+            transition: color 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-caption {
+            color: #287675;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Pinturas</h1>
+        <p>Una selección de obras de la serie Tejido</p>
+    </header>
+
+    <main class="page-content">
+        <a href="index.html" class="back-link">← Volver al portafolio</a>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (1).jpeg" alt="Pintura Tejido 1"></span></div>
+                <p class="gallery-caption">Tejido 1</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (2).jpeg" alt="Pintura Tejido 2"></span></div>
+                <p class="gallery-caption">Tejido 2</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (3).jpeg" alt="Pintura Tejido 3"></span></div>
+                <p class="gallery-caption">Tejido 3</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (4).jpeg" alt="Pintura Tejido 4"></span></div>
+                <p class="gallery-caption">Tejido 4</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (5).jpeg" alt="Pintura Tejido 5"></span></div>
+                <p class="gallery-caption">Tejido 5</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (6).jpeg" alt="Pintura Tejido 6"></span></div>
+                <p class="gallery-caption">Tejido 6</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (7).jpeg" alt="Pintura Tejido 7"></span></div>
+                <p class="gallery-caption">Tejido 7</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (8).jpeg" alt="Pintura Tejido 8"></span></div>
+                <p class="gallery-caption">Tejido 8</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (9).jpeg" alt="Pintura Tejido 9"></span></div>
+                <p class="gallery-caption">Tejido 9</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (10).jpeg" alt="Pintura Tejido 10"></span></div>
+                <p class="gallery-caption">Tejido 10</p>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-image"><span class="image-frame"><img src="pinturas/tejido (11).jpeg" alt="Pintura Tejido 11"></span></div>
+                <p class="gallery-caption">Tejido 11</p>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

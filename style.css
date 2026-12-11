@@ -1,0 +1,520 @@
+:root {
+    --font-sans: 'Fira Sans', Helvetica, Arial, sans-serif;
+    --font-serif: 'EB Garamond', Georgia, serif;
+    --color-bg: #ffffff;
+    --color-text: #111111;
+    --color-muted: #767676;
+    --color-border: #ebebeb;
+    --color-accent: #287675;
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    display: flex;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Estilos del Menú Lateral */
+.sidebar {
+    width: 250px;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    border-right: 1px solid var(--color-border);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 2.5rem 2rem;
+    overflow-y: auto;
+}
+
+.profile-header h1 {
+    font-family: var(--font-serif);
+    font-size: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+}
+
+.profile-header p {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 1.25rem;
+}
+
+.menu {
+    list-style: none;
+    flex-grow: 1;
+}
+
+.menu li {
+    margin-bottom: 0.85rem;
+}
+
+.menu a {
+    text-decoration: none;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease, opacity 0.3s ease;
+    display: block;
+}
+
+.menu a:hover,
+.menu a.active {
+    color: var(--color-accent);
+    font-weight: 400;
+}
+
+.social-links {
+    margin-top: 2rem;
+    font-size: 0.78rem;
+    color: var(--color-muted);
+    letter-spacing: 0.05em;
+}
+
+/* Contenido Principal */
+.content {
+    margin-left: 250px;
+    flex: 1;
+    background-color: var(--color-bg);
+}
+
+/* Secciones */
+.section {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 4.5rem 3rem;
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+}
+
+.section h2 {
+    font-family: var(--font-serif);
+    font-size: 2.35rem;
+    font-weight: 400;
+    letter-spacing: 0.025em;
+    margin-bottom: 2rem;
+    color: var(--color-text);
+    text-align: center;
+    position: relative;
+}
+
+.section h2::after {
+    content: '';
+    display: block;
+    width: 44px;
+    height: 1px;
+    background: var(--color-accent);
+    margin: 0.85rem auto 0;
+}
+
+.section-subtitle,
+.section > p {
+    text-align: center;
+    font-family: var(--font-sans);
+    font-weight: 300;
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+}
+
+.section-subtitle {
+    font-size: 0.9rem;
+    margin-top: -1rem;
+}
+
+/* Hero Section (Inicio) */
+.hero {
+    min-height: 92vh;
+    background-color: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text);
+    text-align: center;
+    padding: 3rem 2rem;
+    border-bottom: 1px solid var(--color-border);
+    gap: 2rem;
+}
+
+.hero::before {
+    content: '';
+    width: 100%;
+    max-width: 680px;
+    height: 52vh;
+    background: url('miespacio.jpg') center / contain no-repeat;
+    display: block;
+}
+
+.hero-text h2 {
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+    margin-bottom: 0.6rem;
+    color: var(--color-text);
+}
+
+.hero-text p {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    font-size: 1rem;
+    color: var(--color-muted);
+    letter-spacing: 0.025em;
+}
+
+/* Botones estilo editorial */
+.btn {
+    display: inline-block;
+    background: transparent;
+    color: var(--color-text);
+    padding: 0.6rem 1.4rem;
+    text-decoration: none;
+    border: 1px solid var(--color-text);
+    margin-top: 0.9rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: var(--color-text);
+    color: var(--color-bg);
+}
+
+/* Videos */
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 420px));
+    justify-content: center;
+    gap: 2.5rem;
+}
+
+.video-item {
+    width: 100%;
+    text-align: center;
+}
+
+.video-frame {
+    display: block;
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.3s ease;
+}
+
+.video-item:hover .video-frame {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+.video-item iframe {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16/9;
+    border: 0;
+    display: block;
+}
+
+.video-item p {
+    margin-top: 0.75rem;
+    text-align: center;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.025em;
+    color: var(--color-text);
+}
+
+.video-link {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-accent);
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.video-link:hover {
+    text-decoration: underline;
+    color: var(--color-text);
+}
+
+.video-help {
+    max-width: 720px;
+    margin: 0.8rem auto 1.75rem;
+    padding: 0.85rem 1.1rem;
+    border-left: 2px solid var(--color-accent);
+    background: #fafafa;
+    color: var(--color-text);
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* Galerías (Fotos y Dibujos): más chicas, centradas y oscurecen al pasar el cursor */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 230px));
+    justify-content: center;
+    gap: 2.5rem 2rem;
+}
+
+.gallery-item {
+    background: var(--color-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.gallery-image {
+    width: 100%;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+}
+
+.image-frame {
+    display: inline-block;
+    background-color: #000000;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.image-frame img {
+    max-width: 100%;
+    max-height: 200px;
+    width: auto;
+    height: auto;
+    display: block;
+    transition: opacity 0.4s ease;
+}
+
+.gallery-item:hover .image-frame img {
+    opacity: 0.65;
+}
+
+.gallery-caption {
+    margin-top: 0.85rem;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 300;
+    letter-spacing: 0.025em;
+    color: var(--color-text);
+    transition: color 0.3s ease;
+}
+
+.gallery-item:hover .gallery-caption {
+    color: var(--color-accent);
+}
+
+/* Fotografías: tamaño uniforme con marco tipo documento/polaroid */
+.photo-gallery .gallery-image {
+    height: 220px;
+}
+
+.photo-frame {
+    width: 220px;
+    height: 220px;
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    padding: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-frame img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+}
+
+.photo-gallery .gallery-item:hover .photo-frame {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Talleres */
+.workshops-list {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.workshop-card {
+    background: var(--color-bg);
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid var(--color-border);
+    border-left: 2px solid var(--color-accent);
+}
+
+.workshop-card h3 {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    margin-bottom: 0.35rem;
+}
+
+.workshop-card .date {
+    color: var(--color-accent);
+    font-weight: 400;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.6rem;
+}
+
+.workshop-card p {
+    font-weight: 300;
+    color: #333;
+}
+
+/* Contacto */
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    flex-wrap: wrap;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.contact-item h3 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--color-muted);
+    margin-bottom: 0.5rem;
+}
+
+.contact-item a {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.contact-item a:hover {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+/* CV / Biografía */
+.cv-container {
+    max-width: 680px;
+    margin: 0 auto;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    line-height: 1.7;
+    letter-spacing: 0.015em;
+    color: var(--color-text);
+}
+
+.cv-container .btn {
+    display: inline-block;
+    margin-top: 1.25rem;
+}
+
+/* Responsive (Móvil) */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 1.5rem 1.25rem;
+        border-right: none;
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    .profile-header p {
+        margin-bottom: 1.25rem;
+        padding-bottom: 1rem;
+    }
+
+    .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem 1.25rem;
+    }
+
+    .menu li {
+        margin-bottom: 0;
+    }
+
+    .social-links {
+        margin-top: 1.25rem;
+    }
+
+    .content {
+        margin-left: 0;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 2.5rem 1.25rem;
+    }
+
+    .hero::before {
+        height: 36vh;
+    }
+
+    .hero-text h2 {
+        font-size: 2.1rem;
+    }
+
+    .section {
+        padding: 2.75rem 1.25rem;
+    }
+
+    .video-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info {
+        gap: 2rem;
+    }
+}

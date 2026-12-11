@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Viajes - Teresa Boca</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Fira+Sans:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --font-sans: 'Fira Sans', Helvetica, Arial, sans-serif;
+            --font-serif: 'EB Garamond', Georgia, serif;
+            --color-bg: #ffffff;
+            --color-text: #111111;
+            --color-muted: #767676;
+            --color-border: #ebebeb;
+            --color-accent: #287675;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .top-nav {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 1.5rem 1.5rem 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            display: inline-block;
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.55rem 1.25rem;
+            border: 1px solid var(--color-text);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: var(--color-text);
+            color: var(--color-bg);
+        }
+
+        .nav-author {
+            font-family: var(--font-serif);
+            font-size: 1.15rem;
+            color: var(--color-muted);
+            letter-spacing: 0.03em;
+        }
+
+        .header {
+            background-color: var(--color-bg);
+            color: var(--color-text);
+            padding: 2.5rem 1.5rem 2.25rem;
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto;
+        }
+
+        .eyebrow {
+            display: block;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.18em;
+            color: var(--color-accent);
+            margin-bottom: 0.65rem;
+        }
+
+        .header h1 {
+            font-family: var(--font-serif);
+            margin: 0;
+            font-size: 3.1rem;
+            font-weight: 400;
+            letter-spacing: 0.025em;
+            line-height: 1.15;
+        }
+
+        .header h1::after {
+            content: '';
+            display: block;
+            width: 44px;
+            height: 1px;
+            background: var(--color-accent);
+            margin: 1rem auto;
+        }
+
+        .header p {
+            margin: 0;
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.18rem;
+            color: var(--color-muted);
+        }
+
+        .map-stage {
+            max-width: 1040px;
+            margin: 0 auto 3.5rem;
+            padding: 0 1.5rem;
+        }
+
+        .map-frame {
+            background: #ffffff;
+            padding: 14px;
+            border: 1px solid #e2e2e2;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.04);
+        }
+
+        #map {
+            height: 520px;
+            width: 100%;
+            background: #f7f7f5;
+        }
+
+        /* Estética de grabado / lámina editorial sobre los mosaicos del mapa */
+        .leaflet-tile-pane {
+            filter: grayscale(100%) contrast(1.06) brightness(1.01);
+        }
+
+        .leaflet-control-attribution {
+            font-size: 10px !important;
+            background: rgba(255, 255, 255, 0.85) !important;
+            color: #777 !important;
+        }
+
+        .map-caption {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.85rem;
+            font-size: 0.78rem;
+            color: var(--color-muted);
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .reset-map-btn {
+            background: transparent;
+            border: none;
+            color: var(--color-accent);
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            cursor: pointer;
+            padding: 0.25rem 0;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.3s ease;
+        }
+
+        .reset-map-btn:hover {
+            border-bottom-color: var(--color-accent);
+        }
+
+        /* Marcadores artísticos personalizados */
+        .art-marker {
+            background: transparent;
+            border: none;
+        }
+
+        .art-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background-color: var(--color-accent);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px var(--color-accent), 0 2px 6px rgba(0, 0, 0, 0.22);
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+
+        .art-marker:hover .art-dot {
+            transform: scale(1.3);
+            background-color: #111111;
+            box-shadow: 0 0 0 1px #111111, 0 3px 10px rgba(0, 0, 0, 0.28);
+        }
+
+        /* Popups y Tooltips */
+        .leaflet-tooltip.art-tooltip {
+            background: #111111;
+            color: #ffffff;
+            border: none;
+            border-radius: 0;
+            padding: 4px 10px;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 300;
+            letter-spacing: 0.06em;
+            box-shadow: none;
+        }
+
+        .leaflet-tooltip-top.art-tooltip::before {
+            border-top-color: #111111;
+        }
+
+        .leaflet-popup-content-wrapper {
+            border-radius: 0;
+            border: 1px solid #e2e2e2;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            padding: 0.25rem;
+        }
+
+        .leaflet-popup-tip {
+            box-shadow: none;
+        }
+
+        .leaflet-popup-content {
+            text-align: center;
+            font-family: var(--font-sans);
+            margin: 14px 18px;
+            min-width: 170px;
+        }
+
+        .popup-title {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin: 0 0 0.25rem;
+            color: var(--color-text);
+        }
+
+        .popup-desc {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--color-muted);
+            margin: 0 0 0.85rem;
+        }
+
+        .popup-link {
+            display: inline-block;
+            background: transparent;
+            color: var(--color-text);
+            padding: 0.45rem 1rem;
+            border: 1px solid var(--color-text);
+            text-decoration: none;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .popup-link:hover {
+            background: var(--color-text);
+            color: var(--color-bg);
+        }
+
+        /* Índice editorial de destinos */
+        .destinations-section {
+            max-width: 1000px;
+            margin: 0 auto 4.5rem;
+            padding: 3rem 1.5rem 0;
+            border-top: 1px solid var(--color-border);
+        }
+
+        .destinations-heading {
+            text-align: center;
+            margin-bottom: 2.25rem;
+        }
+
+        .destinations-heading h2 {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            font-weight: 400;
+            margin: 0 0 0.5rem;
+        }
+
+        .destinations-heading p {
+            margin: 0;
+            font-size: 0.9rem;
+            font-weight: 300;
+            color: var(--color-muted);
+        }
+
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .destination-card {
+            border: 1px solid var(--color-border);
+            padding: 1.25rem 1.35rem;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.3s ease, transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        .destination-index {
+            font-size: 0.7rem;
+            letter-spacing: 0.14em;
+            color: var(--color-accent);
+            margin-bottom: 0.35rem;
+        }
+
+        .destination-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin: 0 0 0.25rem;
+            color: var(--color-text);
+        }
+
+        .destination-card p {
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--color-muted);
+            margin: 0 0 1rem;
+        }
+
+        .destination-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            border-top: 1px solid var(--color-border);
+            padding-top: 0.75rem;
+        }
+
+        .destination-focus {
+            color: var(--color-muted);
+        }
+
+        .destination-card:hover .destination-focus {
+            color: var(--color-text);
+        }
+
+        .destination-album {
+            color: var(--color-accent);
+            text-decoration: none;
+            font-weight: 400;
+        }
+
+        .destination-album:hover {
+            text-decoration: underline;
+            color: var(--color-text);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.35rem;
+            }
+
+            #map {
+                height: 380px;
+            }
+
+            .map-caption {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav">
+        <a href="index.html#viajes" class="back-link">← Volver al portafolio</a>
+        <span class="nav-author">Teresa Boca</span>
+    </nav>
+
+    <header class="header">
+        <span class="eyebrow">Cartografía visual · Fotografías</span>
+        <h1>Mis Viajes</h1>
+        <p>Un recorrido geográfico por miradas, paisajes y memorias de distintos territorios.</p>
+    </header>
+
+    <section class="map-stage" aria-label="Mapa interactivo de viajes">
+        <div class="map-frame">
+            <div id="map"></div>
+        </div>
+        <div class="map-caption">
+            <span>18 destinos · Haz clic en un punto para abrir su álbum</span>
+            <button type="button" class="reset-map-btn" id="reset-map">Ver mapa completo</button>
+        </div>
+    </section>
+
+    <section class="destinations-section">
+        <div class="destinations-heading">
+            <h2>Índice de Destinos</h2>
+            <p>Selecciona un lugar para ubicarlo en el mapa o abre directamente su galería de fotografías.</p>
+        </div>
+        <div class="destinations-grid" id="destinations-grid"></div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map', {
+            scrollWheelZoom: false
+        }).setView([10, -20], 2);
+
+        // Capa editorial minimalista CartoDB Positron
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; OpenStreetMap &copy; CARTO',
+            subdomains: 'abcd',
+            maxZoom: 18
+        }).addTo(map);
+
+        var locations = [
+            {
+                name: "Catamarca",
+                coords: [-28.4696, -65.7795],
+                description: "Paisajes de Catamarca",
+                photoLink: "https://photos.app.goo.gl/tNKVn1ja4AMtspNa9"
+            },
+            {
+                name: "China",
+                coords: [35.8617, 104.1954],
+                description: "Viaje por China",
+                photoLink: "https://photos.app.goo.gl/tNKVn1ja4AMtspNa9"
+            },
+            {
+                name: "Jujuy",
+                coords: [-24.1858, -65.2995],
+                description: "Paisajes de Jujuy",
+                photoLink: "https://photos.app.goo.gl/Rsv5gx1NUWg9jTxs8"
+            },
+            {
+                name: "Salvador de Bahía, Brasil",
+                coords: [-12.9714, -38.5014],
+                description: "Salvador de Bahía",
+                photoLink: "https://photos.app.goo.gl/wR8poanquytVXiiF8"
+            },
+            {
+                name: "El Cairo, Egipto",
+                coords: [30.0444, 31.2357],
+                description: "Viaje por El Cairo",
+                photoLink: "https://goo.gl/photos/M2fogBvaviy1L7qe9"
+            },
+            {
+                name: "Inglaterra",
+                coords: [51.5074, -0.1278],
+                description: "Viaje por Inglaterra",
+                photoLink: "https://photos.app.goo.gl/g1jNa5FWgyqupJQv8"
+            },
+            {
+                name: "Cuba",
+                coords: [23.1136, -82.3666],
+                description: "Viaje por Cuba",
+                photoLink: "https://photos.app.goo.gl/6YCfkanoRsqzf2jn9"
+            },
+            {
+                name: "Cuzco, Perú",
+                coords: [-13.5319, -71.9675],
+                description: "Viaje a Cuzco",
+                photoLink: "https://photos.app.goo.gl/5p7mqb2gnaupeDN59"
+            },
+            {
+                name: "Uruguay",
+                coords: [-34.9011, -56.1645],
+                description: "Viaje por Uruguay",
+                photoLink: "https://photos.app.goo.gl/ZHFhfFXczFvi1aKg7"
+            },
+            {
+                name: "Lihuel Calel, La Pampa",
+                coords: [-38.0333, -65.5833],
+                description: "Lihuel Calel",
+                photoLink: "https://photos.app.goo.gl/LL7Sm9yr54DfdjgKA"
+            },
+            {
+                name: "Isla de Chiloé, Chile",
+                coords: [-42.6269, -73.9577],
+                description: "Isla de Chiloé",
+                photoLink: "https://photos.app.goo.gl/rjK1KjvSG9WXKBh87"
+            },
+            {
+                name: "Machu Picchu, Perú",
+                coords: [-13.1631, -72.5450],
+                description: "Machu Picchu",
+                photoLink: "https://photos.app.goo.gl/rjK1KjvSG9WXKBh87"
+            },
+            {
+                name: "Santa Cruz, Argentina",
+                coords: [-50.0, -69.0],
+                description: "Paisajes de Santa Cruz",
+                photoLink: "https://photos.app.goo.gl/rjK1KjvSG9WXKBh87"
+            },
+            {
+                name: "Escocia",
+                coords: [56.4907, -4.2026],
+                description: "Viaje por Escocia",
+                photoLink: "https://photos.app.goo.gl/rjK1KjvSG9WXKBh87"
+            },
+            {
+                name: "Venecia, Italia",
+                coords: [45.4408, 12.3155],
+                description: "Venecia",
+                photoLink: "https://photos.app.goo.gl/fLJ6a6xMWLMi9b5c9"
+            },
+            {
+                name: "Florianópolis, Brasil",
+                coords: [-27.5954, -48.5480],
+                description: "Florianópolis",
+                photoLink: "https://photos.app.goo.gl/fLJ6a6xMWLMi9b5c9"
+            },
+            {
+                name: "San Andrés, Colombia",
+                coords: [12.5847, -81.7006],
+                description: "Isla de San Andrés",
+                photoLink: "https://photos.app.goo.gl/uxJg3GWsxLez51R7A"
+            },
+            {
+                name: "España",
+                coords: [40.4168, -3.7038],
+                description: "Viaje por España",
+                photoLink: "https://photos.app.goo.gl/uxJg3GWsxLez51R7A"
+            }
+        ];
+
+        var artIcon = L.divIcon({
+            className: 'art-marker',
+            html: '<div class="art-dot"></div>',
+            iconSize: [14, 14],
+            iconAnchor: [7, 7],
+            popupAnchor: [0, -8]
+        });
+
+        var markersGroup = [];
+        var grid = document.getElementById('destinations-grid');
+
+        locations.forEach(function(location, idx) {
+            var marker = L.marker(location.coords, { icon: artIcon }).addTo(map);
+            markersGroup.push(marker);
+
+            marker.bindTooltip(location.name, {
+                permanent: false,
+                direction: 'top',
+                className: 'art-tooltip',
+                offset: [0, -8]
+            });
+
+            var popupContent = `
+                <div>
+                    <h3 class="popup-title">${location.name}</h3>
+                    <p class="popup-desc">${location.description}</p>
+                    <a href="${location.photoLink}" target="_blank" rel="noopener noreferrer" class="popup-link">Ver fotos</a>
+                </div>
+            `;
+            marker.bindPopup(popupContent);
+
+            var card = document.createElement('article');
+            card.className = 'destination-card';
+            var num = String(idx + 1).padStart(2, '0');
+            card.innerHTML = `
+                <div>
+                    <div class="destination-index">${num}</div>
+                    <h3>${location.name}</h3>
+                    <p>${location.description}</p>
+                </div>
+                <div class="destination-actions">
+                    <span class="destination-focus">Ubicar en mapa</span>
+                    <a href="${location.photoLink}" target="_blank" rel="noopener noreferrer" class="destination-album">Ver álbum ↗</a>
+                </div>
+            `;
+
+            card.addEventListener('click', function(e) {
+                if (e.target.closest('a')) return;
+                document.querySelector('.map-stage').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                map.flyTo(location.coords, 5, { duration: 0.9 });
+                setTimeout(function() {
+                    marker.openPopup();
+                }, 450);
+            });
+
+            grid.appendChild(card);
+        });
+
+        var fullBounds = null;
+        if (markersGroup.length > 0) {
+            var group = new L.featureGroup(markersGroup);
+            fullBounds = group.getBounds().pad(0.12);
+            map.fitBounds(fullBounds);
+        }
+
+        document.getElementById('reset-map').addEventListener('click', function() {
+            map.closePopup();
+            if (fullBounds) {
+                map.fitBounds(fullBounds);
+            }
+        });
+    </script>
+</body>
+</html>
