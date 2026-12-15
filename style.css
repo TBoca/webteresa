@@ -214,9 +214,9 @@ body {
 /* Videos */
 .video-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 420px));
+    grid-template-columns: repeat(3, minmax(0, 290px));
     justify-content: center;
-    gap: 2.5rem;
+    gap: 2rem 1.75rem;
 }
 
 .video-item {
@@ -370,6 +370,47 @@ body {
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
+/* Mis Viajes (mapa fijo en la página principal) */
+.viajes-preview {
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.viajes-map-frame {
+    display: inline-block;
+    background-color: #ffffff;
+    border: 1px solid #d9d9d9;
+    padding: 12px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    transition: box-shadow 0.3s ease;
+}
+
+.viajes-map-frame:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.viajes-map-link {
+    display: block;
+}
+
+.viajes-map-link img {
+    max-width: 100%;
+    max-height: 360px;
+    width: auto;
+    height: auto;
+    display: block;
+    transition: opacity 0.4s ease;
+}
+
+.viajes-map-frame:hover .viajes-map-link img {
+    opacity: 0.72;
+}
+
+.viajes-cta {
+    margin-top: 1.25rem;
+}
+
 /* Talleres */
 .workshops-list {
     max-width: 760px;
@@ -455,7 +496,13 @@ body {
     margin-top: 1.25rem;
 }
 
-/* Responsive (Móvil) */
+/* Responsive (Móvil y Tablet) */
+@media (max-width: 1024px) {
+    .video-grid {
+        grid-template-columns: repeat(2, minmax(0, 320px));
+    }
+}
+
 @media (max-width: 768px) {
     body {
         flex-direction: column;
